@@ -3,605 +3,958 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Миниигры · играй онлайн</title>
+  <title>Миниигры - простой сайт</title>
   <style>
+    /* Нарочито простой, "страшноватый" визуал: системные шрифты, резкие границы, тени */
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
     }
-
     body {
-      background: linear-gradient(145deg, #1a2639 0%, #2e3b4e 100%);
-      min-height: 100vh;
+      background: #2b2b2b;
+      font-family: 'Courier New', Courier, monospace;
+      color: #ddd;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
     }
-
-    .games-container {
-      max-width: 1200px;
+    .header {
+      background: #1e1e1e;
+      border: 3px solid #5a5a5a;
+      padding: 10px;
+      margin-bottom: 15px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 3rem;
-      padding: 2rem;
-      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 1200px;
+      text-align: center;
+      box-shadow: 5px 5px 0 #0f0f0f;
     }
-
     h1 {
-      text-align: center;
-      font-size: 2.7rem;
-      font-weight: 700;
+      color: #ccb37b;
+      font-size: 28px;
+      text-transform: uppercase;
       letter-spacing: 2px;
-      color: #f0e9d8;
-      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 215, 120, 0.3);
-      margin-bottom: 2rem;
-      word-break: break-word;
+      text-shadow: 2px 2px 0 #000;
     }
-
-    .games-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 1200px;
     }
-
-    .game-card {
-      background: rgba(20, 28, 40, 0.8);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border-radius: 2rem;
-      padding: 1.8rem 1.5rem 2rem;
+    .card {
+      background: #3d3d3d;
+      border: 3px solid #6b6b6b;
+      padding: 12px;
+      box-shadow: 5px 5px 0 #1a1a1a;
       display: flex;
       flex-direction: column;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 8px;
     }
-
-    .game-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 25px 30px -10px #000000b0, inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 230, 150, 0.3);
-    }
-
-    .game-title {
-      font-size: 1.7rem;
-      font-weight: 600;
-      color: #f5e7c8;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-      border-bottom: 2px dashed rgba(255, 215, 120, 0.3);
-      padding-bottom: 0.7rem;
-    }
-
-    .game-title span {
-      font-size: 1.9rem;
-      filter: drop-shadow(0 0 6px #ffb347);
-    }
-
-    .game-content {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      gap: 1rem;
-    }
-
-    .game-content p {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      line-height: 1.5;
-    }
-
-    .game-content .message {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 0.7rem 1rem;
-      border-radius: 1rem;
-      font-weight: 500;
-      color: #e9e2d0;
+    .card h2 {
+      background: #222;
+      color: #e6d5a8;
+      padding: 5px;
+      font-size: 18px;
+      border: 2px solid #888;
       text-align: center;
-      border-left: 4px solid #f5b042;
-      min-height: 3.2rem;
+    }
+    .card p, .card .info {
+      font-size: 13px;
+      color: #bbb;
+      margin: 0;
+    }
+    canvas {
+      background: #111;
+      border: 2px solid #777;
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+    button, input[type="number"] {
+      background: #555;
+      border: 2px solid #999;
+      color: #eee;
+      padding: 6px 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #222;
+      transition: none;
+    }
+    button:hover {
+      background: #6a6a6a;
+    }
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    input[type="number"] {
+      width: 80px;
+      cursor: text;
+      box-shadow: inset 2px 2px 0 #222;
+    }
+    .row {
       display: flex;
+      gap: 8px;
       align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
+      flex-wrap: wrap;
+    }
+    .msg {
+      background: #1e1e1e;
+      border: 2px dashed #777;
+      padding: 6px;
+      font-size: 13px;
+      min-height: 32px;
+      color: #ffd966;
       word-break: break-word;
     }
-
-    .game-controls {
+    .small {
+      font-size: 11px;
+      color: #aaa;
+    }
+    /* для рисовалки */
+    .palette {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.4rem;
+      gap: 4px;
+      margin: 4px 0;
     }
-
-    .game-controls input {
-      flex: 1 1 120px;
-      padding: 0.8rem 1rem;
-      border-radius: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(0, 0, 0, 0.5);
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      transition: 0.2s;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    .game-controls input:focus {
-      border-color: #f5b042;
-      box-shadow: 0 0 0 3px rgba(245, 176, 66, 0.25);
-    }
-
-    .game-controls input::placeholder {
-      color: #9aa8b9;
-      font-weight: 400;
-    }
-
-    .btn {
-      background: #f5b042;
-      border: none;
-      border-radius: 2rem;
-      padding: 0.8rem 1.4rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #1e1e2a;
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #000;
       cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: 0 4px 0 #b47d2a, 0 6px 12px rgba(0, 0, 0, 0.4);
-      letter-spacing: 0.3px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      flex: 1 0 auto;
-      border: 1px solid #ffd966;
+      box-shadow: 1px 1px 0 #000;
     }
-
-    .btn:hover {
-      background: #ffc35c;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 #b47d2a, 0 10px 18px rgba(0, 0, 0, 0.4);
+    .swatch:hover {
+      outline: 2px solid yellow;
     }
-
-    .btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #b47d2a, 0 6px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .btn-secondary {
-      background: #3f4e62;
-      color: #f0e9d8;
-      box-shadow: 0 4px 0 #1e2936, 0 6px 12px rgba(0, 0, 0, 0.4);
-      border-color: #7a8b9f;
-    }
-
-    .btn-secondary:hover {
-      background: #52657c;
-      box-shadow: 0 6px 0 #1e2936, 0 10px 18px rgba(0, 0, 0, 0.4);
-    }
-
-    .btn-secondary:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #1e2936, 0 6px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .reaction-area {
+    .frame-list {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 5px 0;
     }
-
-    .reaction-box {
-      width: 100%;
-      height: 100px;
-      border-radius: 1.8rem;
-      background: #293546;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: #d9e2ec;
+    .frame-thumb {
+      width: 48px;
+      height: 48px;
+      border: 2px solid #888;
+      background: #222;
       cursor: pointer;
-      transition: all 0.1s;
-      border: 2px solid #4b5a6e;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
-      user-select: none;
-      padding: 0 0.5rem;
-      text-align: center;
+      image-rendering: pixelated;
     }
-
-    .reaction-box.waiting {
-      background: #1e2b3a;
-      color: #a0b3c9;
-      border-color: #3e5268;
-    }
-
-    .reaction-box.ready {
-      background: #1b3b2b;
-      color: #b7f0c0;
-      border-color: #3fa66b;
-      box-shadow: 0 0 20px #27ae60a0, inset 0 0 10px #2ecc71;
-      animation: pulse 0.9s infinite alternate;
-    }
-
-    .reaction-box.tooearly {
-      background: #4a2323;
-      color: #f7baba;
-      border-color: #b33b3b;
-    }
-
-    .reaction-box.result {
-      background: #1e323f;
-      color: #b8e2f5;
-      border-color: #3f86b5;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 10px #2ecc71, inset 0 0 5px #2ecc71; }
-      100% { box-shadow: 0 0 30px #2ecc71, inset 0 0 15px #2ecc71; }
-    }
-
-    .score-badge {
-      background: #1e293b;
-      padding: 0.3rem 0.9rem;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      color: #f5d48b;
-      border: 1px solid #5f6f82;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .footer-note {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.85rem;
-      color: #8a9bb0;
-    }
-
-    /* адаптивность */
-    @media (max-width: 650px) {
-      body { padding: 0.8rem; }
-      .games-container { padding: 1.2rem; border-radius: 2rem; }
-      h1 { font-size: 2rem; }
-      .game-card { padding: 1.3rem; }
-      .btn { padding: 0.7rem 1rem; }
+    .frame-thumb.active {
+      border-color: #ffd966;
+      box-shadow: 0 0 0 2px #ffd966;
     }
   </style>
 </head>
 <body>
-  <div class="games-container">
-    <h1>🎮 МИНИ‑ИГРЫ</h1>
-    <div class="games-grid">
-      
-      <!-- Игра 1: Угадай число -->
-      <div class="game-card">
-        <div class="game-title">
-          <span>🎲</span> Угадай число
-        </div>
-        <div class="game-content">
-          <p>Компьютер загадал число от 1 до 100.<br>Попробуй угадать!</p>
-          <div class="message" id="guessMessage">Введи число и нажми «Проверить»</div>
-          <div class="game-controls">
-            <input type="number" id="guessInput" placeholder="1–100" min="1" max="100">
-            <button class="btn" id="guessBtn">Проверить</button>
-            <button class="btn btn-secondary" id="guessRestart" title="Новая игра">🔄</button>
-          </div>
-          <div style="display: flex; justify-content: flex-end;">
-            <span class="score-badge" id="attemptsBadge">Попыток: 0</span>
-          </div>
-        </div>
-      </div>
+  <div class="header">
+    <h1>🎮 МИНИ-ИГРЫ (ОЧЕНЬ ПРОСТО)</h1>
+    <div class="small">рагдолл • змейка • майнкрафт • пиксель-арт • анимация • угадай число</div>
+  </div>
 
-      <!-- Игра 2: Камень, ножницы, бумага -->
-      <div class="game-card">
-        <div class="game-title">
-          <span>✊✋✌️</span> Камень‑ножницы‑бумага
-        </div>
-        <div class="game-content">
-          <p>Выбери свой ход — сразись с компьютером.</p>
-          <div class="message" id="rpsMessage">Твой ход?</div>
-          <div class="game-controls" style="justify-content: center;">
-            <button class="btn" data-move="rock" style="flex: 1 1 0;">✊</button>
-            <button class="btn" data-move="paper" style="flex: 1 1 0;">✋</button>
-            <button class="btn" data-move="scissors" style="flex: 1 1 0;">✌️</button>
-          </div>
-          <div style="display: flex; justify-content: center;">
-            <span class="score-badge" id="rpsScore">Побед: 0 · Поражений: 0 · Ничьих: 0</span>
-          </div>
-        </div>
+  <div class="grid">
+    <!-- 1. РАГДОЛЛ ПЛОЩАДКА -->
+    <div class="card">
+      <h2>🤸 РАГДОЛЛ ПЛОЩАДКА</h2>
+      <p>Кликай по человечку, чтобы толкнуть его. Он падает и болтается.</p>
+      <canvas id="ragdollCanvas" width="360" height="200"></canvas>
+      <div class="row">
+        <button id="ragdollReset">Сброс</button>
+        <span class="small">ЛКМ по телу = толчок</span>
       </div>
-
-      <!-- Игра 3: Тест на реакцию -->
-      <div class="game-card">
-        <div class="game-title">
-          <span>⚡</span> Проверка реакции
-        </div>
-        <div class="game-content">
-          <p>Нажми «Старт», затем кликни по зелёному полю как можно быстрее.</p>
-          <div class="reaction-area">
-            <div class="reaction-box waiting" id="reactionBox">Нажми «Старт»</div>
-            <div class="game-controls" style="width: 100%;">
-              <button class="btn" id="reactionStart">Старт</button>
-              <button class="btn btn-secondary" id="reactionReset" title="Сброс">🔄</button>
-            </div>
-            <span class="score-badge" id="reactionScore">Лучшее: — мс</span>
-          </div>
-        </div>
-      </div>
-
+      <div class="msg" id="ragdollMsg">Нажми на человечка</div>
     </div>
-    <div class="footer-note">⚡ играй и развлекайся</div>
+
+    <!-- 2. ЗМЕЙКА -->
+    <div class="card">
+      <h2>🐍 ЗМЕЙКА</h2>
+      <p>Стрелки / WASD. Собирай еду.</p>
+      <canvas id="snakeCanvas" width="300" height="300" style="max-width:300px; margin:0 auto;"></canvas>
+      <div class="row">
+        <button id="snakeRestart">Заново</button>
+        <span id="snakeScore" class="small">Счёт: 0</span>
+      </div>
+    </div>
+
+    <!-- 3. МИНИ МАЙНКРАФТ -->
+    <div class="card">
+      <h2>⛏️ МИНИ-МАЙНКРАФТ</h2>
+      <p>Клик — копать блок. ПКМ — ставить блок (тип = земля).</p>
+      <canvas id="mcCanvas" width="320" height="240" style="max-width:320px; margin:0 auto;"></canvas>
+      <div class="row">
+        <button id="mcReset">Новый мир</button>
+        <span class="small">ЛКМ копать / ПКМ ставить</span>
+      </div>
+    </div>
+
+    <!-- 4. ПИКСЕЛЬ-АРТ РИСОВАЛКА -->
+    <div class="card">
+      <h2>🎨 ПИКСЕЛЬ-АРТ</h2>
+      <p>Выбери цвет и кликай по сетке.</p>
+      <div class="palette" id="palette"></div>
+      <canvas id="pixelCanvas" width="320" height="320" style="max-width:320px; margin:0 auto;"></canvas>
+      <div class="row">
+        <button id="pixelClear">Очистить</button>
+        <input type="color" id="customColor" value="#ff0000" style="width:40px; height:32px; border:none; background:none;">
+      </div>
+    </div>
+
+    <!-- 5. ПОКАДРОВАЯ АНИМАЦИЯ -->
+    <div class="card">
+      <h2>🎬 АНИМАЦИЯ ПО КАДРАМ</h2>
+      <p>Рисуй кадры, переключайся и создавай анимацию.</p>
+      <canvas id="animCanvas" width="160" height="160" style="max-width:160px; margin:0 auto;"></canvas>
+      <div class="row">
+        <button id="animAddFrame">+ Кадр</button>
+        <button id="animDelFrame">- Кадр</button>
+        <button id="animPlay">▶ Играть</button>
+        <button id="animStop">■ Стоп</button>
+      </div>
+      <div class="frame-list" id="frameList"></div>
+      <div class="msg" id="animMsg">Кадр 1</div>
+      <div class="small">Клик по миниатюре — переключение кадра</div>
+    </div>
+
+    <!-- 6. УГАДАЙ ЧИСЛО (БОНУС) -->
+    <div class="card">
+      <h2>🎲 УГАДАЙ ЧИСЛО</h2>
+      <p>От 1 до 100. Введи догадку.</p>
+      <div class="row">
+        <input type="number" id="guessInput" min="1" max="100" placeholder="1-100">
+        <button id="guessBtn">Проверить</button>
+        <button id="guessReset">Сброс</button>
+      </div>
+      <div class="msg" id="guessMsg">Введи число</div>
+      <div class="small" id="guessAttempts">Попыток: 0</div>
+    </div>
   </div>
 
   <script>
-    (function() {
-      // ---------- ИГРА 1: УГАДАЙ ЧИСЛО ----------
-      const guessInput = document.getElementById('guessInput');
-      const guessBtn = document.getElementById('guessBtn');
-      const guessRestart = document.getElementById('guessRestart');
-      const guessMessage = document.getElementById('guessMessage');
-      const attemptsBadge = document.getElementById('attemptsBadge');
+    // ======================= 1. РАГДОЛЛ =======================
+    (function(){
+      const canvas = document.getElementById('ragdollCanvas');
+      const ctx = canvas.getContext('2d');
+      const msg = document.getElementById('ragdollMsg');
+      const W = 360, H = 200;
+      // Точки тела (голова, шея, таз, руки, ноги)
+      let points = [];
+      // Связи (индексы точек)
+      const sticks = [
+        [0,1],[1,2],        // голова-шея-таз
+        [1,3],[1,4],        // руки от шеи
+        [2,5],[2,6],        // ноги от таза
+        [3,7],[4,8],        // предплечья/кисти
+        [5,9],[6,10],       // голени/стопы
+        [0,3],[0,4]         // голова к рукам (для устойчивости)
+      ];
+      // Параметры
+      const gravity = 0.5;
+      const friction = 0.99;
+      const bounce = 0.3;
+      let lastTime = 0;
 
-      let secretNumber = Math.floor(Math.random() * 100) + 1;
+      function initPoints() {
+        // Начальные позиции (стоя)
+        const cx = W/2, cy = H/2 + 20;
+        points = [
+          {x: cx, y: cy-50, px: cx, py: cy-50, fixed: false}, // 0 голова
+          {x: cx, y: cy-30, px: cx, py: cy-30, fixed: false}, // 1 шея
+          {x: cx, y: cy, px: cx, py: cy, fixed: false},       // 2 таз
+          {x: cx-25, y: cy-30, px: cx-25, py: cy-30, fixed: false}, // 3 левая рука
+          {x: cx+25, y: cy-30, px: cx+25, py: cy-30, fixed: false}, // 4 правая рука
+          {x: cx-20, y: cy+30, px: cx-20, py: cy+30, fixed: false}, // 5 левая нога
+          {x: cx+20, y: cy+30, px: cx+20, py: cy+30, fixed: false}, // 6 правая нога
+          {x: cx-45, y: cy-25, px: cx-45, py: cy-25, fixed: false}, // 7 левое предплечье
+          {x: cx+45, y: cy-25, px: cx+45, py: cy-25, fixed: false}, // 8 правое предплечье
+          {x: cx-25, y: cy+55, px: cx-25, py: cy+55, fixed: false}, // 9 левая стопа
+          {x: cx+25, y: cy+55, px: cx+25, py: cy+55, fixed: false}  // 10 правая стопа
+        ];
+        // немного случайных отклонений, чтобы было интереснее
+        points.forEach(p => {
+          p.px = p.x + (Math.random()-0.5)*5;
+          p.py = p.y + (Math.random()-0.5)*5;
+        });
+      }
+
+      function updatePhysics() {
+        // Верле интегрирование
+        points.forEach(p => {
+          if (p.fixed) return;
+          const vx = (p.x - p.px) * friction;
+          const vy = (p.y - p.py) * friction;
+          p.px = p.x;
+          p.py = p.y;
+          p.x += vx;
+          p.y += vy + gravity;
+        });
+
+        // Многократное решение связей
+        for (let iter = 0; iter < 5; iter++) {
+          sticks.forEach(([i,j]) => {
+            const p1 = points[i], p2 = points[j];
+            const dx = p2.x - p1.x;
+            const dy = p2.y - p1.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist === 0) return;
+            // базовая длина (примерно)
+            const targetLen = (i===0 && j===1) ? 20 : (i===1&&j===2)?20 : 25;
+            const diff = (dist - targetLen) / dist;
+            const offsetX = dx * diff * 0.5;
+            const offsetY = dy * diff * 0.5;
+            if (!p1.fixed) { p1.x += offsetX; p1.y += offsetY; }
+            if (!p2.fixed) { p2.x -= offsetX; p2.y -= offsetY; }
+          });
+        }
+
+        // Границы и отскок
+        points.forEach(p => {
+          if (p.fixed) return;
+          if (p.y > H - 5) {
+            p.y = H - 5;
+            p.py = p.y + (p.py - p.y) * bounce;
+          }
+          if (p.y < 5) {
+            p.y = 5;
+            p.py = p.y + (p.py - p.y) * bounce;
+          }
+          if (p.x < 5) {
+            p.x = 5;
+            p.px = p.x + (p.px - p.x) * bounce;
+          }
+          if (p.x > W - 5) {
+            p.x = W - 5;
+            p.px = p.x + (p.px - p.x) * bounce;
+          }
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        // фон
+        ctx.fillStyle = '#1a1a1a';
+        ctx.fillRect(0, 0, W, H);
+        // пол
+        ctx.fillStyle = '#3a3a3a';
+        ctx.fillRect(0, H-5, W, 5);
+
+        // линии связей
+        ctx.strokeStyle = '#aaa';
+        ctx.lineWidth = 2;
+        sticks.forEach(([i,j]) => {
+          const p1 = points[i], p2 = points[j];
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        });
+
+        // точки
+        points.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, idx === 0 ? 7 : 4, 0, Math.PI*2);
+          ctx.fillStyle = idx === 0 ? '#ffaa00' : '#88ccff';
+          ctx.fill();
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+      }
+
+      function animate() {
+        updatePhysics();
+        draw();
+        requestAnimationFrame(animate);
+      }
+
+      // Толчок по клику
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+
+        // ближайшая точка
+        let closest = -1;
+        let minDist = 30;
+        points.forEach((p, i) => {
+          const d = Math.hypot(p.x - mx, p.y - my);
+          if (d < minDist) { minDist = d; closest = i; }
+        });
+        if (closest !== -1) {
+          const p = points[closest];
+          // импульс
+          const angle = Math.random() * Math.PI * 2;
+          const force = 8 + Math.random() * 8;
+          p.px = p.x - Math.cos(angle) * force;
+          p.py = p.y - Math.sin(angle) * force;
+          msg.textContent = 'Толчок!';
+        } else {
+          // если клик мимо — тоже немного толкнуть всё
+          points.forEach(p => {
+            p.px += (Math.random()-0.5)*10;
+            p.py += (Math.random()-0.5)*10;
+          });
+          msg.textContent = 'Волна!';
+        }
+      });
+
+      document.getElementById('ragdollReset').addEventListener('click', () => {
+        initPoints();
+        msg.textContent = 'Сброс';
+      });
+
+      initPoints();
+      animate();
+    })();
+
+    // ======================= 2. ЗМЕЙКА =======================
+    (function(){
+      const canvas = document.getElementById('snakeCanvas');
+      const ctx = canvas.getContext('2d');
+      const scoreSpan = document.getElementById('snakeScore');
+      const W = 300, H = 300, CELL = 20;
+      const COLS = W/CELL, ROWS = H/CELL;
+
+      let snake = [{x: 10, y: 10}];
+      let dir = {x: 1, y: 0};
+      let nextDir = {x: 1, y: 0};
+      let food = {x: 15, y: 10};
+      let score = 0;
+      let gameOver = false;
+      let gameInterval = null;
+      let speed = 150;
+
+      function randomFood() {
+        let newFood;
+        while (true) {
+          newFood = {
+            x: Math.floor(Math.random() * COLS),
+            y: Math.floor(Math.random() * ROWS)
+          };
+          if (!snake.some(s => s.x === newFood.x && s.y === newFood.y)) break;
+        }
+        food = newFood;
+      }
+
+      function resetSnake() {
+        snake = [{x: 10, y: 10}];
+        dir = {x: 1, y: 0};
+        nextDir = {x: 1, y: 0};
+        score = 0;
+        gameOver = false;
+        scoreSpan.textContent = 'Счёт: 0';
+        randomFood();
+        if (gameInterval) clearInterval(gameInterval);
+        gameInterval = setInterval(tick, speed);
+      }
+
+      function tick() {
+        if (gameOver) return;
+        // применить следующее направление
+        if (nextDir.x !== 0 || nextDir.y !== 0) {
+          if (!(dir.x === -nextDir.x && dir.y === -nextDir.y)) {
+            dir = {x: nextDir.x, y: nextDir.y};
+          }
+        }
+        const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+
+        // проверка стен
+        if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+          gameOver = true;
+          clearInterval(gameInterval);
+          return;
+        }
+        // проверка себя (кроме хвоста, если не растём)
+        const willEat = (head.x === food.x && head.y === food.y);
+        const bodyToCheck = willEat ? snake : snake.slice(0, -1);
+        if (bodyToCheck.some(s => s.x === head.x && s.y === head.y)) {
+          gameOver = true;
+          clearInterval(gameInterval);
+          return;
+        }
+
+        snake.unshift(head);
+        if (willEat) {
+          score++;
+          scoreSpan.textContent = `Счёт: ${score}`;
+          randomFood();
+          // ускорим чуть-чуть
+          if (score % 5 === 0 && speed > 60) {
+            speed -= 10;
+            clearInterval(gameInterval);
+            gameInterval = setInterval(tick, speed);
+          }
+        } else {
+          snake.pop();
+        }
+      }
+
+      function drawSnake() {
+        ctx.fillStyle = '#111';
+        ctx.fillRect(0, 0, W, H);
+        // сетка
+        ctx.strokeStyle = '#222';
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i <= COLS; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i*CELL, 0);
+          ctx.lineTo(i*CELL, H);
+          ctx.stroke();
+        }
+        for (let i = 0; i <= ROWS; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, i*CELL);
+          ctx.lineTo(W, i*CELL);
+          ctx.stroke();
+        }
+
+        // еда
+        ctx.fillStyle = '#ff5555';
+        ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL-4, CELL-4);
+        ctx.strokeStyle = '#fff';
+        ctx.strokeRect(food.x * CELL + 2, food.y * CELL + 2, CELL-4, CELL-4);
+
+        // змейка
+        snake.forEach((seg, i) => {
+          ctx.fillStyle = i === 0 ? '#aaffaa' : '#55aa55';
+          ctx.fillRect(seg.x * CELL + 1, seg.y * CELL + 1, CELL-2, CELL-2);
+          ctx.strokeStyle = '#000';
+          ctx.strokeRect(seg.x * CELL + 1, seg.y * CELL + 1, CELL-2, CELL-2);
+        });
+
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(0,0,0,0.7)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#ff8888';
+          ctx.font = '20px Courier New';
+          ctx.textAlign = 'center';
+          ctx.fillText('GAME OVER', W/2, H/2);
+          ctx.font = '14px Courier New';
+          ctx.fillText('нажми Заново', W/2, H/2+30);
+        }
+      }
+
+      function gameLoop() {
+        drawSnake();
+        requestAnimationFrame(gameLoop);
+      }
+
+      // управление
+      window.addEventListener('keydown', (e) => {
+        const key = e.key;
+        if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(key)) {
+          e.preventDefault();
+        }
+        if (key === 'ArrowUp' || key === 'w' || key === 'W') { nextDir = {x:0, y:-1}; }
+        else if (key === 'ArrowDown' || key === 's' || key === 'S') { nextDir = {x:0, y:1}; }
+        else if (key === 'ArrowLeft' || key === 'a' || key === 'A') { nextDir = {x:-1, y:0}; }
+        else if (key === 'ArrowRight' || key === 'd' || key === 'D') { nextDir = {x:1, y:0}; }
+      });
+
+      document.getElementById('snakeRestart').addEventListener('click', resetSnake);
+
+      resetSnake();
+      gameLoop();
+    })();
+
+    // ======================= 3. МИНИ МАЙНКРАФТ =======================
+    (function(){
+      const canvas = document.getElementById('mcCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 320, H = 240;
+      const BLOCK = 16;
+      const COLS = W/BLOCK, ROWS = H/BLOCK;
+      let world = [];
+
+      function initWorld() {
+        world = [];
+        for (let y = 0; y < ROWS; y++) {
+          let row = [];
+          for (let x = 0; x < COLS; x++) {
+            if (y < ROWS - 4) row.push(0); // воздух
+            else row.push(1); // земля
+          }
+          world.push(row);
+        }
+        // немного камня внизу
+        for (let y = ROWS-3; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            if (Math.random() < 0.7) world[y][x] = 2; // камень
+          }
+        }
+      }
+
+      function drawWorld() {
+        ctx.clearRect(0, 0, W, H);
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            const block = world[y][x];
+            if (block === 0) {
+              ctx.fillStyle = '#87CEEB'; // небо
+              ctx.fillRect(x*BLOCK, y*BLOCK, BLOCK, BLOCK);
+            } else if (block === 1) {
+              ctx.fillStyle = '#8B5A2B';
+              ctx.fillRect(x*BLOCK, y*BLOCK, BLOCK, BLOCK);
+              ctx.fillStyle = '#6B4226';
+              ctx.fillRect(x*BLOCK, y*BLOCK, BLOCK, 3);
+            } else if (block === 2) {
+              ctx.fillStyle = '#7a7a7a';
+              ctx.fillRect(x*BLOCK, y*BLOCK, BLOCK, BLOCK);
+              ctx.fillStyle = '#5a5a5a';
+              ctx.fillRect(x*BLOCK+2, y*BLOCK+2, 4, 4);
+            }
+            ctx.strokeStyle = '#00000033';
+            ctx.strokeRect(x*BLOCK, y*BLOCK, BLOCK, BLOCK);
+          }
+        }
+      }
+
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      canvas.addEventListener('mousedown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+        const col = Math.floor(mx / BLOCK);
+        const row = Math.floor(my / BLOCK);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+
+        if (e.button === 0) { // левая — копать
+          if (world[row][col] !== 0) {
+            world[row][col] = 0;
+          }
+        } else if (e.button === 2) { // правая — ставить
+          // ставим только если есть опора (блок ниже не воздух) или край
+          if (row < ROWS-1 && world[row+1][col] !== 0) {
+            world[row][col] = 1;
+          } else if (row === ROWS-1) {
+            world[row][col] = 1;
+          }
+        }
+        drawWorld();
+      });
+
+      document.getElementById('mcReset').addEventListener('click', () => {
+        initWorld();
+        drawWorld();
+      });
+
+      initWorld();
+      drawWorld();
+    })();
+
+    // ======================= 4. ПИКСЕЛЬ-АРТ =======================
+    (function(){
+      const canvas = document.getElementById('pixelCanvas');
+      const ctx = canvas.getContext('2d');
+      const paletteDiv = document.getElementById('palette');
+      const customColor = document.getElementById('customColor');
+      const W = 320, H = 320;
+      const PIXEL = 20;
+      const COLS = W/PIXEL, ROWS = H/PIXEL;
+      let grid = [];
+      let currentColor = '#ff0000';
+
+      // Палитра
+      const colors = ['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ffffff','#000000','#ff8800','#884400','#88ff88','#ff88ff'];
+      colors.forEach(c => {
+        const sw = document.createElement('div');
+        sw.className = 'swatch';
+        sw.style.backgroundColor = c;
+        sw.addEventListener('click', () => {
+          currentColor = c;
+          customColor.value = c;
+        });
+        paletteDiv.appendChild(sw);
+      });
+      customColor.addEventListener('input', (e) => {
+        currentColor = e.target.value;
+      });
+
+      function initGrid() {
+        grid = Array.from({length: ROWS}, () => Array(COLS).fill('#111'));
+      }
+
+      function drawGrid() {
+        ctx.clearRect(0, 0, W, H);
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            ctx.fillStyle = grid[y][x];
+            ctx.fillRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+            ctx.strokeStyle = '#333';
+            ctx.strokeRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+          }
+        }
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+        const col = Math.floor(mx / PIXEL);
+        const row = Math.floor(my / PIXEL);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+        grid[row][col] = currentColor;
+        drawGrid();
+      });
+
+      document.getElementById('pixelClear').addEventListener('click', () => {
+        initGrid();
+        drawGrid();
+      });
+
+      initGrid();
+      drawGrid();
+    })();
+
+    // ======================= 5. ПОКАДРОВАЯ АНИМАЦИЯ =======================
+    (function(){
+      const canvas = document.getElementById('animCanvas');
+      const ctx = canvas.getContext('2d');
+      const frameListDiv = document.getElementById('frameList');
+      const msg = document.getElementById('animMsg');
+      const W = 160, H = 160;
+      const PIXEL = 20;
+      const COLS = W/PIXEL, ROWS = H/PIXEL;
+
+      // Кадры: массив двумерных массивов цветов
+      let frames = [];
+      let currentFrameIndex = 0;
+      let isPlaying = false;
+      let playInterval = null;
+      let playFrame = 0;
+      let currentColor = '#ff0000';
+
+      // Палитра (мини)
+      const paletteDiv = document.createElement('div');
+      paletteDiv.className = 'palette';
+      const colors = ['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ffffff','#000000'];
+      colors.forEach(c => {
+        const sw = document.createElement('div');
+        sw.className = 'swatch';
+        sw.style.backgroundColor = c;
+        sw.addEventListener('click', () => {
+          currentColor = c;
+          // снимаем выделение? не обязательно
+        });
+        paletteDiv.appendChild(sw);
+      });
+      // Вставим палитру перед canvas
+      const card = canvas.closest('.card');
+      card.insertBefore(paletteDiv, canvas);
+
+      function createEmptyFrame() {
+        return Array.from({length: ROWS}, () => Array(COLS).fill('#111'));
+      }
+
+      function initFrames() {
+        frames = [createEmptyFrame()];
+        currentFrameIndex = 0;
+        renderFrameList();
+        drawFrame();
+        msg.textContent = 'Кадр 1';
+      }
+
+      function drawFrame() {
+        const frame = frames[currentFrameIndex];
+        if (!frame) return;
+        ctx.clearRect(0, 0, W, H);
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            ctx.fillStyle = frame[y][x];
+            ctx.fillRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+            ctx.strokeStyle = '#333';
+            ctx.strokeRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+          }
+        }
+      }
+
+      function renderFrameList() {
+        frameListDiv.innerHTML = '';
+        frames.forEach((frame, idx) => {
+          const thumbCanvas = document.createElement('canvas');
+          thumbCanvas.width = W;
+          thumbCanvas.height = H;
+          thumbCanvas.className = 'frame-thumb';
+          if (idx === currentFrameIndex) thumbCanvas.classList.add('active');
+          const tctx = thumbCanvas.getContext('2d');
+          for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+              tctx.fillStyle = frame[y][x];
+              tctx.fillRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+            }
+          }
+          thumbCanvas.addEventListener('click', () => {
+            currentFrameIndex = idx;
+            renderFrameList();
+            drawFrame();
+            msg.textContent = `Кадр ${idx+1}`;
+            if (isPlaying) stopPlayback();
+          });
+          frameListDiv.appendChild(thumbCanvas);
+        });
+      }
+
+      canvas.addEventListener('click', (e) => {
+        if (isPlaying) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+        const col = Math.floor(mx / PIXEL);
+        const row = Math.floor(my / PIXEL);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+        frames[currentFrameIndex][row][col] = currentColor;
+        drawFrame();
+        renderFrameList();
+      });
+
+      function addFrame() {
+        if (isPlaying) stopPlayback();
+        // копия текущего кадра
+        const newFrame = frames[currentFrameIndex].map(row => [...row]);
+        frames.push(newFrame);
+        currentFrameIndex = frames.length - 1;
+        renderFrameList();
+        drawFrame();
+        msg.textContent = `Кадр ${currentFrameIndex+1} (добавлен)`;
+      }
+
+      function delFrame() {
+        if (isPlaying) stopPlayback();
+        if (frames.length <= 1) {
+          msg.textContent = 'Нельзя удалить последний кадр';
+          return;
+        }
+        frames.splice(currentFrameIndex, 1);
+        if (currentFrameIndex >= frames.length) currentFrameIndex = frames.length - 1;
+        renderFrameList();
+        drawFrame();
+        msg.textContent = `Кадр ${currentFrameIndex+1}`;
+      }
+
+      function playAnimation() {
+        if (isPlaying) return;
+        if (frames.length < 2) {
+          msg.textContent = 'Нужно хотя бы 2 кадра';
+          return;
+        }
+        isPlaying = true;
+        playFrame = 0;
+        msg.textContent = '▶ Воспроизведение...';
+        playInterval = setInterval(() => {
+          ctx.clearRect(0, 0, W, H);
+          const frame = frames[playFrame % frames.length];
+          for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+              ctx.fillStyle = frame[y][x];
+              ctx.fillRect(x*PIXEL, y*PIXEL, PIXEL, PIXEL);
+            }
+          }
+          playFrame++;
+        }, 300);
+      }
+
+      function stopPlayback() {
+        if (playInterval) clearInterval(playInterval);
+        isPlaying = false;
+        playInterval = null;
+        drawFrame();
+        msg.textContent = `Кадр ${currentFrameIndex+1}`;
+      }
+
+      document.getElementById('animAddFrame').addEventListener('click', addFrame);
+      document.getElementById('animDelFrame').addEventListener('click', delFrame);
+      document.getElementById('animPlay').addEventListener('click', playAnimation);
+      document.getElementById('animStop').addEventListener('click', stopPlayback);
+
+      initFrames();
+    })();
+
+    // ======================= 6. УГАДАЙ ЧИСЛО =======================
+    (function(){
+      const input = document.getElementById('guessInput');
+      const btn = document.getElementById('guessBtn');
+      const resetBtn = document.getElementById('guessReset');
+      const msg = document.getElementById('guessMsg');
+      const attemptsSpan = document.getElementById('guessAttempts');
+
+      let secret = Math.floor(Math.random() * 100) + 1;
       let attempts = 0;
       let gameOver = false;
 
-      function resetGuessGame() {
-        secretNumber = Math.floor(Math.random() * 100) + 1;
+      function resetGame() {
+        secret = Math.floor(Math.random() * 100) + 1;
         attempts = 0;
         gameOver = false;
-        guessMessage.textContent = 'Введи число и нажми «Проверить»';
-        guessMessage.style.color = '#e9e2d0';
-        guessInput.value = '';
-        guessInput.disabled = false;
-        guessBtn.disabled = false;
-        attemptsBadge.textContent = `Попыток: 0`;
-        guessInput.focus();
+        msg.textContent = 'Введи число';
+        msg.style.color = '#ffd966';
+        attemptsSpan.textContent = 'Попыток: 0';
+        input.value = '';
+        input.disabled = false;
+        btn.disabled = false;
+        input.focus();
       }
 
       function checkGuess() {
         if (gameOver) {
-          guessMessage.textContent = 'Игра окончена. Нажми 🔄 для новой игры.';
+          msg.textContent = 'Игра окончена. Жми Сброс.';
           return;
         }
-
-        const rawValue = guessInput.value.trim();
-        if (rawValue === '') {
-          guessMessage.textContent = 'Введи число!';
+        const val = input.value.trim();
+        if (val === '') {
+          msg.textContent = 'Введи число!';
           return;
         }
-
-        const guess = Number(rawValue);
-        if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
-          guessMessage.textContent = 'Только целое число от 1 до 100!';
+        const num = Number(val);
+        if (!Number.isInteger(num) || num < 1 || num > 100) {
+          msg.textContent = 'Только целое 1–100!';
           return;
         }
-
         attempts++;
-        attemptsBadge.textContent = `Попыток: ${attempts}`;
+        attemptsSpan.textContent = `Попыток: ${attempts}`;
 
-        if (guess === secretNumber) {
+        if (num === secret) {
           gameOver = true;
-          guessMessage.textContent = `🎉 Угадал! Это ${secretNumber}! Попыток: ${attempts}`;
-          guessMessage.style.color = '#b7f0c0';
-          guessInput.disabled = true;
-          guessBtn.disabled = true;
-        } else if (guess < secretNumber) {
-          guessMessage.textContent = `📈 Загаданное число больше ${guess}`;
-          guessMessage.style.color = '#ffb86b';
+          msg.textContent = `🎉 Угадал! Это ${secret}. Попыток: ${attempts}`;
+          msg.style.color = '#aaffaa';
+          input.disabled = true;
+          btn.disabled = true;
+        } else if (num < secret) {
+          msg.textContent = `📈 Больше ${num}`;
+          msg.style.color = '#ffaa66';
         } else {
-          guessMessage.textContent = `📉 Загаданное число меньше ${guess}`;
-          guessMessage.style.color = '#ffb86b';
+          msg.textContent = `📉 Меньше ${num}`;
+          msg.style.color = '#ffaa66';
         }
-
-        guessInput.value = '';
-        guessInput.focus();
+        input.value = '';
+        input.focus();
       }
 
-      guessBtn.addEventListener('click', checkGuess);
-      guessInput.addEventListener('keydown', (e) => {
+      btn.addEventListener('click', checkGuess);
+      input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           checkGuess();
         }
       });
-      guessRestart.addEventListener('click', resetGuessGame);
+      resetBtn.addEventListener('click', resetGame);
 
-      // ---------- ИГРА 2: КАМЕНЬ-НОЖНИЦЫ-БУМАГА ----------
-      const rpsMessage = document.getElementById('rpsMessage');
-      const rpsScore = document.getElementById('rpsScore');
-      const rpsButtons = document.querySelectorAll('[data-move]');
-
-      let wins = 0, losses = 0, draws = 0;
-
-      const moveNames = {
-        rock: 'камень',
-        paper: 'бумага',
-        scissors: 'ножницы'
-      };
-
-      function updateRpsScore() {
-        rpsScore.textContent = `Побед: ${wins} · Поражений: ${losses} · Ничьих: ${draws}`;
-      }
-
-      function computerMove() {
-        const moves = ['rock', 'paper', 'scissors'];
-        return moves[Math.floor(Math.random() * 3)];
-      }
-
-      function playRps(playerMove) {
-        const compMove = computerMove();
-        const playerName = moveNames[playerMove];
-        const compName = moveNames[compMove];
-
-        let resultText = '';
-        if (playerMove === compMove) {
-          draws++;
-          resultText = `🤝 Ничья! У обоих ${playerName}.`;
-        } else if (
-          (playerMove === 'rock' && compMove === 'scissors') ||
-          (playerMove === 'paper' && compMove === 'rock') ||
-          (playerMove === 'scissors' && compMove === 'paper')
-        ) {
-          wins++;
-          resultText = `🏆 Победа! Твой ${playerName} бьёт ${compName}.`;
-        } else {
-          losses++;
-          resultText = `😵 Поражение... ${compName} сильнее твоего ${playerName}.`;
-        }
-
-        rpsMessage.textContent = resultText;
-        updateRpsScore();
-      }
-
-      rpsButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const move = btn.getAttribute('data-move');
-          playRps(move);
-        });
-      });
-
-      // ---------- ИГРА 3: РЕАКЦИЯ ----------
-      const reactionBox = document.getElementById('reactionBox');
-      const reactionStart = document.getElementById('reactionStart');
-      const reactionReset = document.getElementById('reactionReset');
-      const reactionScore = document.getElementById('reactionScore');
-
-      let reactionState = 'idle'; // idle, waiting, ready, result
-      let reactionTimer = null;
-      let startTime = 0;
-      let bestReaction = null;
-
-      function setReactionState(state) {
-        reactionState = state;
-        reactionBox.classList.remove('waiting', 'ready', 'tooearly', 'result');
-        if (state === 'waiting') {
-          reactionBox.classList.add('waiting');
-          reactionBox.textContent = 'Жди зелёного цвета...';
-        } else if (state === 'ready') {
-          reactionBox.classList.add('ready');
-          reactionBox.textContent = '⚡ ЖМИ СЕЙЧАС! ⚡';
-        } else if (state === 'tooearly') {
-          reactionBox.classList.add('tooearly');
-          reactionBox.textContent = '⛔ Слишком рано!';
-        } else if (state === 'result') {
-          reactionBox.classList.add('result');
-          // текст установим отдельно
-        } else {
-          // idle
-          reactionBox.textContent = 'Нажми «Старт»';
-        }
-      }
-
-      function clearReactionTimer() {
-        if (reactionTimer) {
-          clearTimeout(reactionTimer);
-          reactionTimer = null;
-        }
-      }
-
-      function startReactionGame() {
-        clearReactionTimer();
-        if (reactionState === 'waiting' || reactionState === 'ready') {
-          // если уже идёт ожидание, перезапускаем? Лучше сбросить и начать заново.
-        }
-        setReactionState('waiting');
-        const delay = 1000 + Math.random() * 2000; // от 1 до 3 секунд
-        reactionTimer = setTimeout(() => {
-          if (reactionState === 'waiting') {
-            setReactionState('ready');
-            startTime = performance.now();
-          }
-          reactionTimer = null;
-        }, delay);
-      }
-
-      function handleReactionClick() {
-        if (reactionState === 'waiting') {
-          // кликнули слишком рано
-          clearReactionTimer();
-          setReactionState('tooearly');
-          reactionBox.textContent = '⛔ Слишком рано! Попробуй ещё.';
-          setTimeout(() => {
-            if (reactionState === 'tooearly') {
-              setReactionState('idle');
-              reactionBox.textContent = 'Нажми «Старт»';
-            }
-          }, 1000);
-        } else if (reactionState === 'ready') {
-          const endTime = performance.now();
-          const reactionTime = Math.round(endTime - startTime);
-          setReactionState('result');
-          reactionBox.textContent = `⚡ ${reactionTime} мс`;
-          
-          if (bestReaction === null || reactionTime < bestReaction) {
-            bestReaction = reactionTime;
-            reactionScore.textContent = `Лучшее: ${bestReaction} мс`;
-          }
-          // сброс в idle через некоторое время?
-          // Оставим результат, но чтобы можно было начать заново через старт.
-          // Но если пользователь кликнет по result - ничего не делаем, просто ждём старт.
-        } else if (reactionState === 'idle') {
-          // клик по полю в idle — ничего не делаем (только кнопка старт)
-        } else if (reactionState === 'tooearly') {
-          // игнорируем или сбрасываем? Пусть ничего не делает.
-        } else if (reactionState === 'result') {
-          // можно начать заново? Нет, только через старт.
-        }
-      }
-
-      function resetReactionGame() {
-        clearReactionTimer();
-        setReactionState('idle');
-        reactionBox.textContent = 'Нажми «Старт»';
-        // Счёт лучшего не сбрасываем (обнулить можно отдельной кнопкой? пусть остаётся)
-      }
-
-      reactionStart.addEventListener('click', () => {
-        // Если игра в состоянии waiting/ready — перезапускаем с новым ожиданием
-        if (reactionState === 'waiting' || reactionState === 'ready') {
-          clearReactionTimer();
-          setReactionState('idle');
-        }
-        startReactionGame();
-      });
-
-      reactionReset.addEventListener('click', () => {
-        resetReactionGame();
-        // также сбросим лучший результат? По желанию. Пусть сбрасывается только по кнопке сброса.
-        bestReaction = null;
-        reactionScore.textContent = `Лучшее: — мс`;
-      });
-
-      reactionBox.addEventListener('click', handleReactionClick);
-
-      // при старте сбрасываем таймер и обнуляем рекорд? Нет, рекорд сохраняем.
-      // Инициализация
-      setReactionState('idle');
-      reactionBox.textContent = 'Нажми «Старт»';
-
-      // ---------- ИНИЦИАЛИЗАЦИЯ ИГРЫ УГАДАЙ ЧИСЛО (фокус) ----------
-      resetGuessGame(); // сброс и фокус на поле
-
-      // На всякий случай, если поле не сфокусировалось, убираем автофокус при загрузке
-      // (не критично)
-      window.addEventListener('load', () => {
-        guessInput.focus();
-      });
+      resetGame();
     })();
   </script>
 </body>
