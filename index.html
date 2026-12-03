@@ -3,67 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Играйся с пенисом</title>
+<title>Пенис-рагдолл</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
   body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at 50% 30%, #2b1055, #0a0014 70%);
+    background: radial-gradient(circle at 50% 20%, #2b1055, #0a0014 70%);
     font-family: 'Segoe UI', system-ui, sans-serif;
     color: #ffd6f0;
     overflow: hidden;
+    cursor: none;              /* прячем системный курсор */
     user-select: none;
+    touch-action: none;
   }
-  h1 {
-    font-size: 1.6rem;
+
+  #hud {
+    position: fixed;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+  #hud h1 {
+    font-size: 1.2rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-shadow: 0 0 12px #ff4fd8;
-    margin-bottom: 6px;
   }
-  #score {
-    font-size: 1rem;
-    opacity: .8;
-    margin-bottom: 14px;
-  }
+  #hud p { font-size: .8rem; opacity: .6; margin-top: 4px; }
+
+  /* ---------- БОЛЬШОЙ ПЕНИС ---------- */
   #stage {
-    position: relative;
-    width: 320px;
-    height: 420px;
-    cursor: pointer;
-    touch-action: none;
-  }
-  #penis {
-    position: absolute;
-    left: 50%;
-    bottom: 40px;
-    width: 90px;
-    height: 260px;
-    transform: translateX(-50%);
-    transform-origin: bottom center;
-    transition: transform .08s ease-out;
-  }
-  .shaft {
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: 46px;
-    height: 190px;
+    width: 0; height: 0;
+  }
+  #penis {
+    position: absolute;
+    left: -45px;                 /* половина ширины */
+    bottom: 0;
+    width: 90px;
+    height: 300px;
+    transform-origin: bottom center;
+    will-change: transform;
+    cursor: grab;
+  }
+  #penis:active { cursor: grabbing; }
+
+  .ball {
+    position: absolute;
+    bottom: -10px;
+    width: 58px; height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, #f0a0a0, #b85a5a);
+    box-shadow: inset -4px -4px 8px rgba(0,0,0,.25);
+  }
+  .ball.l { left: 14px; }
+  .ball.r { right: 14px; }
+
+  .shaft {
+    position: absolute;
+    left: 50%; bottom: 0;
+    width: 48px; height: 210px;
     transform: translateX(-50%);
-    border-radius: 23px 23px 10px 10px;
+    border-radius: 24px 24px 12px 12px;
     background: linear-gradient(90deg, #d98a8a, #f4b8b8 40%, #c96f6f);
     box-shadow: inset -6px 0 12px rgba(0,0,0,.25), 0 0 20px rgba(255,120,180,.35);
   }
   .glans {
     position: absolute;
-    left: 50%;
-    bottom: 180px;
-    width: 62px;
-    height: 68px;
+    left: 50%; bottom: 200px;
+    width: 64px; height: 70px;
     transform: translateX(-50%);
     border-radius: 50% 50% 40% 40%;
     background: radial-gradient(circle at 40% 35%, #ffc4c4, #e06666 60%, #b84a4a);
@@ -71,64 +83,46 @@
   }
   .tip {
     position: absolute;
-    left: 50%;
-    bottom: 244px;
-    width: 10px;
-    height: 16px;
+    left: 50%; bottom: 266px;
+    width: 10px; height: 16px;
     transform: translateX(-50%);
     border-radius: 50%;
     background: #7a2b3a;
     box-shadow: 0 0 8px #ff6fa8;
   }
-  .ball {
-    position: absolute;
-    bottom: -8px;
-    width: 56px;
-    height: 44px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 30%, #f0a0a0, #b85a5a);
-    box-shadow: inset -4px -4px 8px rgba(0,0,0,.25);
-  }
-  .ball.l { left: 20px; }
-  .ball.r { right: 20px; }
-  #hint {
-    margin-top: 18px;
-    font-size: .85rem;
-    opacity: .6;
-    text-align: center;
-    max-width: 280px;
-    line-height: 1.4;
-  }
-  .pop {
-    position: absolute;
-    font-weight: bold;
+
+  /* ---------- КУРСОР-ПЕНИС ---------- */
+  #cursor {
+    position: fixed;
+    left: 0; top: 0;
+    width: 22px; height: 74px;
+    margin-left: -11px; margin-top: -66px;  /* кончик под курсором */
+    transform-origin: bottom center;
     pointer-events: none;
-    animation: floatUp .8s ease-out forwards;
-    color: #ffe66d;
-    text-shadow: 0 0 8px #ff4fd8;
+    z-index: 9999;
+    will-change: transform;
   }
-  @keyframes floatUp {
-    0%   { opacity: 1; transform: translate(-50%, 0) scale(.8); }
-    100% { opacity: 0; transform: translate(-50%, -70px) scale(1.3); }
+  #cursor .shaft {
+    width: 12px; height: 50px;
+    border-radius: 6px 6px 3px 3px;
   }
-  #reset {
-    margin-top: 16px;
-    padding: 8px 22px;
-    border: none;
-    border-radius: 20px;
-    background: #ff4fd8;
-    color: #1a0022;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: 1px;
+  #cursor .glans {
+    bottom: 48px;
+    width: 16px; height: 18px;
+    border-radius: 50% 50% 40% 40%;
   }
-  #reset:active { transform: scale(.95); }
+  #cursor .tip {
+    bottom: 64px;
+    width: 4px; height: 6px;
+  }
 </style>
 </head>
 <body>
 
-<h1>Играйся с пенисом</h1>
-<div id="score">Счёт: 0</div>
+<div id="hud">
+  <h1>Пенис-рагдолл</h1>
+  <p>Тяни большой пенис и отпускай. Двигай мышью — курсор качается.</p>
+</div>
 
 <div id="stage">
   <div id="penis">
@@ -140,70 +134,131 @@
   </div>
 </div>
 
-<div id="hint">Кликай / тапай по пенису, чтобы «играться». Чем быстрее кликаешь — тем сильнее он реагирует.</div>
-<button id="reset">Сброс</button>
+<!-- маленький курсор-пенис -->
+<div id="cursor">
+  <div class="shaft"></div>
+  <div class="glans"></div>
+  <div class="tip"></div>
+</div>
 
 <script>
-  const stage  = document.getElementById('stage');
-  const penis  = document.getElementById('penis');
-  const scoreEl = document.getElementById('score');
+/* =========================================================
+   ФИЗИКА 1: БОЛЬШОЙ ПЕНИС — пружинный маятник
+   угол (рад), угловая скорость, цель тяги
+========================================================= */
+const penisEl = document.getElementById('penis');
+const stageEl = document.getElementById('stage');
 
-  let score = 0;
-  let bounce = 0;       // текущий изгиб
-  let decay = 0;        // возврат к нулю
-  let lastClick = 0;
+const big = {
+  angle: 0,
+  vel: 0,
+  target: 0,        // куда тянем (null если не тянем)
+  dragging: false,
+  // параметры пружины
+  stiffness: 0.018,
+  damping: 0.92,
+  gravity: 0.0016,
+};
 
-  function addPop(x, y, text) {
-    const el = document.createElement('div');
-    el.className = 'pop';
-    el.textContent = text;
-    el.style.left = x + 'px';
-    el.style.top  = y + 'px';
-    stage.appendChild(el);
-    setTimeout(() => el.remove(), 800);
-  }
-
-  function onPlay(e) {
-    e.preventDefault();
-    const rect = stage.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-    const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
-
-    // прогрессия: чем чаще клики, тем больше амплитуда
-    const now = performance.now();
-    const dt = now - lastClick;
-    lastClick = now;
-
-    const combo = dt < 220 ? 2 : 1;
-    score += combo;
-    scoreEl.textContent = 'Счёт: ' + score;
-
-    bounce = (Math.random() > .5 ? 1 : -1) * (8 + Math.min(score, 40) * 0.6);
-    decay = Math.sign(bounce);
-
-    addPop(x, y, '+' + combo);
-  }
-
-  stage.addEventListener('pointerdown', onPlay);
-
-  function tick() {
-    // плавное возвращение к вертикали
-    if (Math.abs(bounce) > 0.3) {
-      bounce -= decay * 0.9;
-      penis.style.transform =
-        `translateX(-50%) rotate(${bounce}deg)`;
-    } else {
-      bounce = 0;
-      penis.style.transform = 'translateX(-50%) rotate(0deg)';
+function updateBig() {
+  if (big.dragging) {
+    // плавно тянемся к цели
+    big.angle += (big.target - big.angle) * 0.35;
+    big.vel = 0;
+  } else {
+    // пружина к нулю + гравитация (всегда хочет упасть вниз)
+    const spring = -big.stiffness * big.angle;
+    big.vel += spring;
+    big.vel *= big.damping;
+    big.angle += big.vel;
+    // мягкое ограничение, чтобы не улетал за 90°
+    if (Math.abs(big.angle) > 1.5) {
+      big.angle = Math.sign(big.angle) * 1.5;
+      big.vel *= -0.4;
     }
-    requestAnimationFrame(tick);
   }
-  tick();
+  // отрисовка (угол в радианах -> градусы)
+  penisEl.style.transform = `rotate(${big.angle}rad)`;
+  requestAnimationFrame(updateBig);
+}
 
-  document.getElementById('reset').addEventListener('click', () => {
-    score = 0;
-    scoreEl.textContent = 'Счёт: 0';
-  });
+/* ---- перетаскивание большого пениса ---- */
+function stagePoint(e) {
+  const r = stageEl.getBoundingClientRect();
+  return {
+    x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left,
+    y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top,
+  };
+}
+
+penisEl.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  big.dragging = true;
+  big.vel = 0;
+  penisEl.setPointerCapture(e.pointerId);
+  updateTarget(e);
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (big.dragging) updateTarget(e);
+  updateCursor(e);
+});
+
+window.addEventListener('pointerup', () => {
+  big.dragging = false;
+});
+
+function updateTarget(e) {
+  const p = stagePoint(e);
+  // угол от основания (0,0) к точке: atan2(x, -y) — вверх = 0
+  let a = Math.atan2(p.x, -p.y);
+  // ограничим ±85°
+  a = Math.max(-1.48, Math.min(1.48, a));
+  big.target = a;
+}
+
+/* =========================================================
+   ФИЗИКА 2: КУРСОР-ПЕНИС — наклон по инерции мыши
+========================================================= */
+const cursorEl = document.getElementById('cursor');
+
+const cur = {
+  x: innerWidth / 2,
+  y: innerHeight / 2,
+  vx: 0, vy: 0,
+  angle: 0,
+  vel: 0,
+  stiffness: 0.02,
+  damping: 0.88,
+};
+
+function updateCursor(e) {
+  const tx = e.clientX;
+  const ty = e.clientY;
+  cur.vx = tx - cur.x;
+  cur.vy = ty - cur.y;
+  cur.x = tx;
+  cur.y = ty;
+}
+
+function tickCursor() {
+  // угол наклона курсора зависит от горизонтальной скорости
+  // и немного от вертикальной (наклон вперёд при движении вверх)
+  const targetAngle = Math.atan2(cur.vx, 220) * 1.2;
+  const spring = (targetAngle - cur.angle) * cur.stiffness * 60;
+  cur.vel += spring;
+  cur.vel *= cur.damping;
+  cur.angle += cur.vel;
+
+  cursorEl.style.left = cur.x + 'px';
+  cursorEl.style.top  = cur.y + 'px';
+  cursorEl.style.transform = `rotate(${cur.angle}rad)`;
+  requestAnimationFrame(tickCursor);
+}
+
+/* старт */
+updateBig();
+tickCursor();
 </script>
 </body>
 </html>
