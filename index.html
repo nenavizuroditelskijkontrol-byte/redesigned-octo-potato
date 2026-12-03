@@ -1,18 +1,608 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Тест</title>
-    <style>
-        body { background: #222; color: lime; text-align: center; padding-top: 50px; font-family: monospace; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Миниигры · играй онлайн</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a2639 0%, #2e3b4e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .games-container {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 3rem;
+      padding: 2rem;
+      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #f0e9d8;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 215, 120, 0.3);
+      margin-bottom: 2rem;
+      word-break: break-word;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .game-card {
+      background: rgba(20, 28, 40, 0.8);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 30px -10px #000000b0, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 230, 150, 0.3);
+    }
+
+    .game-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #f5e7c8;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px dashed rgba(255, 215, 120, 0.3);
+      padding-bottom: 0.7rem;
+    }
+
+    .game-title span {
+      font-size: 1.9rem;
+      filter: drop-shadow(0 0 6px #ffb347);
+    }
+
+    .game-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 1rem;
+    }
+
+    .game-content p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .game-content .message {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.7rem 1rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      color: #e9e2d0;
+      text-align: center;
+      border-left: 4px solid #f5b042;
+      min-height: 3.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      word-break: break-word;
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.4rem;
+    }
+
+    .game-controls input {
+      flex: 1 1 120px;
+      padding: 0.8rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .game-controls input:focus {
+      border-color: #f5b042;
+      box-shadow: 0 0 0 3px rgba(245, 176, 66, 0.25);
+    }
+
+    .game-controls input::placeholder {
+      color: #9aa8b9;
+      font-weight: 400;
+    }
+
+    .btn {
+      background: #f5b042;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.8rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1e1e2a;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 0 #b47d2a, 0 6px 12px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex: 1 0 auto;
+      border: 1px solid #ffd966;
+    }
+
+    .btn:hover {
+      background: #ffc35c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #b47d2a, 0 10px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b47d2a, 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-secondary {
+      background: #3f4e62;
+      color: #f0e9d8;
+      box-shadow: 0 4px 0 #1e2936, 0 6px 12px rgba(0, 0, 0, 0.4);
+      border-color: #7a8b9f;
+    }
+
+    .btn-secondary:hover {
+      background: #52657c;
+      box-shadow: 0 6px 0 #1e2936, 0 10px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e2936, 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .reaction-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .reaction-box {
+      width: 100%;
+      height: 100px;
+      border-radius: 1.8rem;
+      background: #293546;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #d9e2ec;
+      cursor: pointer;
+      transition: all 0.1s;
+      border: 2px solid #4b5a6e;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      user-select: none;
+      padding: 0 0.5rem;
+      text-align: center;
+    }
+
+    .reaction-box.waiting {
+      background: #1e2b3a;
+      color: #a0b3c9;
+      border-color: #3e5268;
+    }
+
+    .reaction-box.ready {
+      background: #1b3b2b;
+      color: #b7f0c0;
+      border-color: #3fa66b;
+      box-shadow: 0 0 20px #27ae60a0, inset 0 0 10px #2ecc71;
+      animation: pulse 0.9s infinite alternate;
+    }
+
+    .reaction-box.tooearly {
+      background: #4a2323;
+      color: #f7baba;
+      border-color: #b33b3b;
+    }
+
+    .reaction-box.result {
+      background: #1e323f;
+      color: #b8e2f5;
+      border-color: #3f86b5;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px #2ecc71, inset 0 0 5px #2ecc71; }
+      100% { box-shadow: 0 0 30px #2ecc71, inset 0 0 15px #2ecc71; }
+    }
+
+    .score-badge {
+      background: #1e293b;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #f5d48b;
+      border: 1px solid #5f6f82;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #8a9bb0;
+    }
+
+    /* адаптивность */
+    @media (max-width: 650px) {
+      body { padding: 0.8rem; }
+      .games-container { padding: 1.2rem; border-radius: 2rem; }
+      h1 { font-size: 2rem; }
+      .game-card { padding: 1.3rem; }
+      .btn { padding: 0.7rem 1rem; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Гонка работает!</h1>
-    <p>Если вы это видите, браузер открыл файл.</p>
-    <script>
-        console.log('JS работает');
-        document.body.insertAdjacentHTML('beforeend', '<p>Консоль браузера тоже работает.</p>');
-    </script>
+  <div class="games-container">
+    <h1>🎮 МИНИ‑ИГРЫ</h1>
+    <div class="games-grid">
+      
+      <!-- Игра 1: Угадай число -->
+      <div class="game-card">
+        <div class="game-title">
+          <span>🎲</span> Угадай число
+        </div>
+        <div class="game-content">
+          <p>Компьютер загадал число от 1 до 100.<br>Попробуй угадать!</p>
+          <div class="message" id="guessMessage">Введи число и нажми «Проверить»</div>
+          <div class="game-controls">
+            <input type="number" id="guessInput" placeholder="1–100" min="1" max="100">
+            <button class="btn" id="guessBtn">Проверить</button>
+            <button class="btn btn-secondary" id="guessRestart" title="Новая игра">🔄</button>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <span class="score-badge" id="attemptsBadge">Попыток: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игра 2: Камень, ножницы, бумага -->
+      <div class="game-card">
+        <div class="game-title">
+          <span>✊✋✌️</span> Камень‑ножницы‑бумага
+        </div>
+        <div class="game-content">
+          <p>Выбери свой ход — сразись с компьютером.</p>
+          <div class="message" id="rpsMessage">Твой ход?</div>
+          <div class="game-controls" style="justify-content: center;">
+            <button class="btn" data-move="rock" style="flex: 1 1 0;">✊</button>
+            <button class="btn" data-move="paper" style="flex: 1 1 0;">✋</button>
+            <button class="btn" data-move="scissors" style="flex: 1 1 0;">✌️</button>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <span class="score-badge" id="rpsScore">Побед: 0 · Поражений: 0 · Ничьих: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игра 3: Тест на реакцию -->
+      <div class="game-card">
+        <div class="game-title">
+          <span>⚡</span> Проверка реакции
+        </div>
+        <div class="game-content">
+          <p>Нажми «Старт», затем кликни по зелёному полю как можно быстрее.</p>
+          <div class="reaction-area">
+            <div class="reaction-box waiting" id="reactionBox">Нажми «Старт»</div>
+            <div class="game-controls" style="width: 100%;">
+              <button class="btn" id="reactionStart">Старт</button>
+              <button class="btn btn-secondary" id="reactionReset" title="Сброс">🔄</button>
+            </div>
+            <span class="score-badge" id="reactionScore">Лучшее: — мс</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer-note">⚡ играй и развлекайся</div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- ИГРА 1: УГАДАЙ ЧИСЛО ----------
+      const guessInput = document.getElementById('guessInput');
+      const guessBtn = document.getElementById('guessBtn');
+      const guessRestart = document.getElementById('guessRestart');
+      const guessMessage = document.getElementById('guessMessage');
+      const attemptsBadge = document.getElementById('attemptsBadge');
+
+      let secretNumber = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0;
+      let gameOver = false;
+
+      function resetGuessGame() {
+        secretNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        gameOver = false;
+        guessMessage.textContent = 'Введи число и нажми «Проверить»';
+        guessMessage.style.color = '#e9e2d0';
+        guessInput.value = '';
+        guessInput.disabled = false;
+        guessBtn.disabled = false;
+        attemptsBadge.textContent = `Попыток: 0`;
+        guessInput.focus();
+      }
+
+      function checkGuess() {
+        if (gameOver) {
+          guessMessage.textContent = 'Игра окончена. Нажми 🔄 для новой игры.';
+          return;
+        }
+
+        const rawValue = guessInput.value.trim();
+        if (rawValue === '') {
+          guessMessage.textContent = 'Введи число!';
+          return;
+        }
+
+        const guess = Number(rawValue);
+        if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+          guessMessage.textContent = 'Только целое число от 1 до 100!';
+          return;
+        }
+
+        attempts++;
+        attemptsBadge.textContent = `Попыток: ${attempts}`;
+
+        if (guess === secretNumber) {
+          gameOver = true;
+          guessMessage.textContent = `🎉 Угадал! Это ${secretNumber}! Попыток: ${attempts}`;
+          guessMessage.style.color = '#b7f0c0';
+          guessInput.disabled = true;
+          guessBtn.disabled = true;
+        } else if (guess < secretNumber) {
+          guessMessage.textContent = `📈 Загаданное число больше ${guess}`;
+          guessMessage.style.color = '#ffb86b';
+        } else {
+          guessMessage.textContent = `📉 Загаданное число меньше ${guess}`;
+          guessMessage.style.color = '#ffb86b';
+        }
+
+        guessInput.value = '';
+        guessInput.focus();
+      }
+
+      guessBtn.addEventListener('click', checkGuess);
+      guessInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkGuess();
+        }
+      });
+      guessRestart.addEventListener('click', resetGuessGame);
+
+      // ---------- ИГРА 2: КАМЕНЬ-НОЖНИЦЫ-БУМАГА ----------
+      const rpsMessage = document.getElementById('rpsMessage');
+      const rpsScore = document.getElementById('rpsScore');
+      const rpsButtons = document.querySelectorAll('[data-move]');
+
+      let wins = 0, losses = 0, draws = 0;
+
+      const moveNames = {
+        rock: 'камень',
+        paper: 'бумага',
+        scissors: 'ножницы'
+      };
+
+      function updateRpsScore() {
+        rpsScore.textContent = `Побед: ${wins} · Поражений: ${losses} · Ничьих: ${draws}`;
+      }
+
+      function computerMove() {
+        const moves = ['rock', 'paper', 'scissors'];
+        return moves[Math.floor(Math.random() * 3)];
+      }
+
+      function playRps(playerMove) {
+        const compMove = computerMove();
+        const playerName = moveNames[playerMove];
+        const compName = moveNames[compMove];
+
+        let resultText = '';
+        if (playerMove === compMove) {
+          draws++;
+          resultText = `🤝 Ничья! У обоих ${playerName}.`;
+        } else if (
+          (playerMove === 'rock' && compMove === 'scissors') ||
+          (playerMove === 'paper' && compMove === 'rock') ||
+          (playerMove === 'scissors' && compMove === 'paper')
+        ) {
+          wins++;
+          resultText = `🏆 Победа! Твой ${playerName} бьёт ${compName}.`;
+        } else {
+          losses++;
+          resultText = `😵 Поражение... ${compName} сильнее твоего ${playerName}.`;
+        }
+
+        rpsMessage.textContent = resultText;
+        updateRpsScore();
+      }
+
+      rpsButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const move = btn.getAttribute('data-move');
+          playRps(move);
+        });
+      });
+
+      // ---------- ИГРА 3: РЕАКЦИЯ ----------
+      const reactionBox = document.getElementById('reactionBox');
+      const reactionStart = document.getElementById('reactionStart');
+      const reactionReset = document.getElementById('reactionReset');
+      const reactionScore = document.getElementById('reactionScore');
+
+      let reactionState = 'idle'; // idle, waiting, ready, result
+      let reactionTimer = null;
+      let startTime = 0;
+      let bestReaction = null;
+
+      function setReactionState(state) {
+        reactionState = state;
+        reactionBox.classList.remove('waiting', 'ready', 'tooearly', 'result');
+        if (state === 'waiting') {
+          reactionBox.classList.add('waiting');
+          reactionBox.textContent = 'Жди зелёного цвета...';
+        } else if (state === 'ready') {
+          reactionBox.classList.add('ready');
+          reactionBox.textContent = '⚡ ЖМИ СЕЙЧАС! ⚡';
+        } else if (state === 'tooearly') {
+          reactionBox.classList.add('tooearly');
+          reactionBox.textContent = '⛔ Слишком рано!';
+        } else if (state === 'result') {
+          reactionBox.classList.add('result');
+          // текст установим отдельно
+        } else {
+          // idle
+          reactionBox.textContent = 'Нажми «Старт»';
+        }
+      }
+
+      function clearReactionTimer() {
+        if (reactionTimer) {
+          clearTimeout(reactionTimer);
+          reactionTimer = null;
+        }
+      }
+
+      function startReactionGame() {
+        clearReactionTimer();
+        if (reactionState === 'waiting' || reactionState === 'ready') {
+          // если уже идёт ожидание, перезапускаем? Лучше сбросить и начать заново.
+        }
+        setReactionState('waiting');
+        const delay = 1000 + Math.random() * 2000; // от 1 до 3 секунд
+        reactionTimer = setTimeout(() => {
+          if (reactionState === 'waiting') {
+            setReactionState('ready');
+            startTime = performance.now();
+          }
+          reactionTimer = null;
+        }, delay);
+      }
+
+      function handleReactionClick() {
+        if (reactionState === 'waiting') {
+          // кликнули слишком рано
+          clearReactionTimer();
+          setReactionState('tooearly');
+          reactionBox.textContent = '⛔ Слишком рано! Попробуй ещё.';
+          setTimeout(() => {
+            if (reactionState === 'tooearly') {
+              setReactionState('idle');
+              reactionBox.textContent = 'Нажми «Старт»';
+            }
+          }, 1000);
+        } else if (reactionState === 'ready') {
+          const endTime = performance.now();
+          const reactionTime = Math.round(endTime - startTime);
+          setReactionState('result');
+          reactionBox.textContent = `⚡ ${reactionTime} мс`;
+          
+          if (bestReaction === null || reactionTime < bestReaction) {
+            bestReaction = reactionTime;
+            reactionScore.textContent = `Лучшее: ${bestReaction} мс`;
+          }
+          // сброс в idle через некоторое время?
+          // Оставим результат, но чтобы можно было начать заново через старт.
+          // Но если пользователь кликнет по result - ничего не делаем, просто ждём старт.
+        } else if (reactionState === 'idle') {
+          // клик по полю в idle — ничего не делаем (только кнопка старт)
+        } else if (reactionState === 'tooearly') {
+          // игнорируем или сбрасываем? Пусть ничего не делает.
+        } else if (reactionState === 'result') {
+          // можно начать заново? Нет, только через старт.
+        }
+      }
+
+      function resetReactionGame() {
+        clearReactionTimer();
+        setReactionState('idle');
+        reactionBox.textContent = 'Нажми «Старт»';
+        // Счёт лучшего не сбрасываем (обнулить можно отдельной кнопкой? пусть остаётся)
+      }
+
+      reactionStart.addEventListener('click', () => {
+        // Если игра в состоянии waiting/ready — перезапускаем с новым ожиданием
+        if (reactionState === 'waiting' || reactionState === 'ready') {
+          clearReactionTimer();
+          setReactionState('idle');
+        }
+        startReactionGame();
+      });
+
+      reactionReset.addEventListener('click', () => {
+        resetReactionGame();
+        // также сбросим лучший результат? По желанию. Пусть сбрасывается только по кнопке сброса.
+        bestReaction = null;
+        reactionScore.textContent = `Лучшее: — мс`;
+      });
+
+      reactionBox.addEventListener('click', handleReactionClick);
+
+      // при старте сбрасываем таймер и обнуляем рекорд? Нет, рекорд сохраняем.
+      // Инициализация
+      setReactionState('idle');
+      reactionBox.textContent = 'Нажми «Старт»';
+
+      // ---------- ИНИЦИАЛИЗАЦИЯ ИГРЫ УГАДАЙ ЧИСЛО (фокус) ----------
+      resetGuessGame(); // сброс и фокус на поле
+
+      // На всякий случай, если поле не сфокусировалось, убираем автофокус при загрузке
+      // (не критично)
+      window.addEventListener('load', () => {
+        guessInput.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
